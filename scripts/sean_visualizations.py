@@ -3,6 +3,7 @@
   1. figures/death_vs_income_map.png      - NC map: median household income vs COVID deaths per 100k, 2020-2022
   2. figures/cases_vs_race_scatter.png    - COVID cases per 100k vs % Black population, per county
   3. figures/race_vs_income_scatter.png   - % Black population vs median household income, per county
+  4. figures/deaths_over_time_by_income.png - cumulative COVID deaths per 100k over time, lines colored by income group
 
 Usage:  python3 scripts/sean_visualizations.py     (run from the repo root)
 
@@ -175,6 +176,49 @@ r2 = scatter("pct_black", "income_2020", "Black population (% of county, 2020)",
              offsets={"Wake": (26, 6), "Mecklenburg": (26, 6), "Tyrrell": (-42, -14), "Bladen": (7, 8)},
              xfmt=FuncFormatter(lambda v, _: f"{v:.0f}%"),
              yfmt=FuncFormatter(lambda v, _: f"${v:,.0f}"))
+
+# ---------- 4. deaths over time by income group ----------
+GROUP_COLORS = {"Top 5 income": "#2f6f9f", "Middle 5 income": "#8a94a0", "Bottom 5 income": "#d9822b"}
+inc20 = income[income.year == 2020].set_index("fips").median_household_income.sort_values()
+groups = {f: g for fs, g in zip([inc20.index[:5], inc20.index[5:10], inc20.index[10:]],
+                                ["Bottom 5 income", "Middle 5 income", "Top 5 income"]) for f in fs}
+
+days = pd.date_range(covid.date.min(), covid.date.max())
+deaths = covid.pivot(index="date", columns="fips", values="deaths").reindex(days).ffill().fillna(0)
+census_year = pd.Series(np.clip(days.year - 2018, 2, 5), index=days)  # 2020->2 ... 2023->5
+per100k = deaths.copy()
+for f in deaths.columns:
+    per100k[f] = 1e5 * deaths[f] / pop.loc[f, census_year.values].values
+
+fig, ax = plt.subplots(figsize=(10, 6))
+for f in per100k.columns:
+    ax.plot(per100k.index, per100k[f], color=GROUP_COLORS[groups[f]], lw=1.8, alpha=0.95, zorder=3)
+# end-of-line county labels, nudged apart so they don't overlap
+ends = per100k.iloc[-1].sort_values()
+ypos, gap = [], 21
+for v in ends:
+    ypos.append(max(v, ypos[-1] + gap) if ypos else v)
+for (f, v), y in zip(ends.items(), ypos):
+    ax.annotate(names[f], (per100k.index[-1], v), xytext=(per100k.index[-1] + pd.Timedelta(days=14), y),
+                fontsize=8.5, color=INK, va="center",
+                arrowprops=dict(arrowstyle="-", color=GRID, lw=0.8))
+ax.set_xlim(per100k.index[0], per100k.index[-1] + pd.Timedelta(days=150))
+ax.set_ylabel("Cumulative COVID deaths per 100k residents", fontsize=11)
+ax.grid(axis="y", color=GRID, lw=0.8)
+ax.set_axisbelow(True)
+ax.xaxis.set_major_formatter(plt.matplotlib.dates.DateFormatter("%b %Y"))
+handles = [plt.Line2D([], [], color=c, lw=3, label=k) for k, c in reversed(list(GROUP_COLORS.items()))]
+ax.legend(handles=handles, loc="upper left", frameon=False, fontsize=10, title="Counties grouped by 2020 median household income",
+          title_fontsize=9)
+fig.suptitle("Cumulative COVID-19 Deaths per 100k Over Time, by Income Group",
+             fontsize=14, fontweight="bold", x=0.06, ha="left", y=0.97)
+fig.text(0.06, 0.905, "Each line is one county (15 in our sample). Deaths from NYT; population from Census estimates.",
+         fontsize=10, color=MUTED)
+fig.subplots_adjust(top=0.85, left=0.1, right=0.96, bottom=0.09)
+fig.savefig(OUT / "deaths_over_time_by_income.png", dpi=200)
+plt.close(fig)
+grp_final = per100k.iloc[-1].groupby(pd.Series(groups)).mean().round(0)
+print(grp_final)
 
 print(sc[["name", "pct_black", "cases_per_100k", "income_2020"]].round(1).sort_values("pct_black").to_string())
 print(f"cases~race r={r1:.2f}; race~income r={r2:.2f}")
