@@ -123,11 +123,9 @@ def nc_map(w=560, h=230):
         return 4 + (p[:, 0].mean() - min(xs)) * kx * s, 4 + (max(ys) - p[:, 1].mean()) * s
     lx, ly = centroid(LOW)
     hx, hy = centroid(HIGH)
-    out.append(f'<line x1="{lx:.1f}" y1="{ly + 8:.1f}" x2="{lx:.1f}" y2="{h + 14}" class="leader"/>')
-    out.append(text(lx, h + 32, "Robeson", "lab-low", "middle"))
-    out.append(f'<line x1="{hx:.1f}" y1="{hy - 6:.1f}" x2="{hx:.1f}" y2="-14" class="leader"/>')
-    out.append(text(hx, -20, "Orange", "lab-high", "middle"))
-    return (f'<svg viewBox="0 -44 {w} {h + 84}" class="map" role="img" '
+    out.append(text(lx, ly + 36, "Robeson", "lab-low", "middle"))
+    out.append(text(hx, hy - 18, "Orange", "lab-high", "middle"))
+    return (f'<svg viewBox="0 -10 {w} {h + 30}" class="map" role="img" '
             f'aria-label="Map of North Carolina highlighting Robeson and Orange counties">{"".join(out)}</svg>')
 
 
@@ -177,7 +175,7 @@ def ratio_chart(w=1040, h=250):
 
 
 # ---------- timeline (slide 4)
-def timeline(w=1040, h=330):
+def timeline(w=1040, h=290):
     l, r, top, bot = 54, 150, 26, 44
     wk = d100k[[LOW, HIGH]].resample("W-SUN").last()
     t0, t1 = wk.index[0], wk.index[-1]
@@ -271,19 +269,30 @@ pre, delta = phase_tbl[0], phase_tbl[2]
 
 slides = []
 
+
+def dhhs(msg):
+    """Takeaway line for the stakeholder, shown at the bottom of each findings slide."""
+    return f'<p class="dhhs"><b>For DHHS:</b> {msg}</p>'
+
+
 slides.append(f"""
 <section class="slide s-title">
-  <div class="eyebrow">STOR 320 · Team Biomedical · For NC DHHS Office of Health Equity</div>
+  <p class="course">STOR 320 final presentation</p>
   <div class="hero">
     <div class="hero-copy">
-      <h1>Twin counties,<br><span class="c-low">different odds.</span></h1>
-      <p class="lede">Robeson and Orange are about the same size, and the same share of their residents are over 65.
-      Robeson's median income is less than half of Orange's.
-      Robeson lost <b class="c-low">{death_ratio:.1f}×</b> as many residents to COVID-19 per capita.</p>
+      <h1>COVID-19 deaths in two matched North Carolina counties</h1>
+      <p class="lede">Robeson and Orange counties have similar populations and the same share of residents over 65.
+      Robeson's median household income is less than half of Orange's, and its COVID-19 death rate was
+      {death_ratio:.1f} times higher.</p>
+      <div class="client">
+        <p class="client-name">Prepared for the NC Department of Health and Human Services, Office of Health Equity</p>
+        <p>The office decides where testing, vaccines and outreach go first when a pandemic hits.
+        Our findings are meant to help it make that call next time.</p>
+      </div>
     </div>
     <div class="hero-map">{nc_map()}</div>
   </div>
-  <div class="foot">Harrison Cohen · Nikhil Binoy · Grace Dickey · Sean Helaili</div>
+  <p class="foot">Harrison Cohen, Nikhil Binoy, Grace Dickey, Sean Helaili</p>
   <aside class="notes">
     <b>~1:15.</b> Open with the two counties, not with the method.
     "Picture two North Carolina counties. Same size: about 116,000 and 144,000 people. Same age: about 15% of residents
@@ -312,6 +321,7 @@ slides.append(f"""
       <p class="src">Sources: Census county estimates (2020), FRED/Census SAIPE income and poverty (2020).</p>
     </div>
   </div>
+  {dhhs("Income data is available before an outbreak starts, so DHHS can use it to plan ahead instead of waiting for cases to rise.")}
   <aside class="notes">
     <b>~1:30.</b> This slide earns trust. Point out that the first two rows are "Match" and the last two "Differ".
     Explain the confounder: across our 15 counties, income and the share of residents over 65 are correlated at {r_inc_age:.2f}.
@@ -330,6 +340,7 @@ slides.append(f"""
     <div><b class="c-high">{H.cfr * 10:.0f} in 1,000</b><span>Orange residents with a reported case died</span></div>
     <div><b>{case_ratio:.1f}× → {death_ratio:.1f}×</b><span>the gap triples from infection to death</span></div>
   </div>
+  {dhhs(f"Planning by case counts would have made Robeson look {case_ratio:.1f}× worse off than Orange. Its real death toll was {death_ratio:.1f}× worse.")}
   <p class="src">NYT cumulative cases and deaths through {covid.date.max():%b %d, %Y}, divided by 2020 Census population. Orange = 1×.</p>
   <aside class="notes">
     <b>~1:30.</b> Read the chart top to bottom. "Robeson did have more cases: {case_ratio:.1f} times as many per person.
@@ -350,6 +361,7 @@ slides.append(f"""
     <p>By Sept 2021, fewer than a third of Robeson residents were fully vaccinated, the lowest rate in NC.
     Orange was at about 70% by October.</p>
   </div>
+  {dhhs("The months right after a vaccine arrives are when outreach in low-income counties saves the most lives.")}
   <p class="src">Deaths: NYT. Vaccination: WFAE, Sept 16 2021; The Daily Tar Heel, Oct 2021 (corrected NC DHHS figure).</p>
   <aside class="notes">
     <b>~1:45.</b> Walk left to right. Before vaccines the lines already separate (+{pre[1]:.0f} vs +{pre[2]:.0f} per 100k).
@@ -377,6 +389,7 @@ slides.append(f"""
       <p class="src">Limits: 15 counties; county averages, not individuals; association, not proof of cause.</p>
     </div>
   </div>
+  {dhhs("A county risk score should start with income and age, then account for local jobs.")}
   <aside class="notes">
     <b>~2:00.</b> This is the critical-thinking slide. The overall correlation is {r_inc_deaths:.2f} (cases only {r_inc_cases:.2f}),
     matching Finding 1. Then test it with other twins. Guilford/Forsyth: matched income, matched outcomes, which is what our
@@ -446,13 +459,18 @@ body.show-notes .notes b{color:#f0a46b}
 /* title */
 .s-title{justify-content:space-between}
 .hero{display:grid;grid-template-columns:1fr 560px;gap:40px;align-items:center}
-.hero-copy{display:flex;flex-direction:column;gap:26px}
-.lede{font-size:21px;line-height:1.5;max-width:34ch}
-.foot{font:500 14px/1 var(--mono);color:var(--muted)}
+.hero-copy{display:flex;flex-direction:column;gap:22px}
+.s-title h1{font:700 52px/1.08 var(--display);font-stretch:100%;letter-spacing:0;max-width:16ch}
+.lede{font-size:20px;line-height:1.5;max-width:40ch}
+.course,.foot{font:500 16px/1.3 var(--body);color:var(--muted)}
+.client{border-top:1px solid var(--rule);padding-top:16px;display:flex;flex-direction:column;gap:6px}
+.client p{font-size:17px;max-width:44ch}
+.client .client-name{font-weight:700;color:var(--ink)}
+.dhhs{font-size:17px;max-width:none;margin-top:auto;padding-top:12px;border-top:1px solid var(--rule)}
+.dhhs + .src{margin-top:0}
 .map path{stroke:var(--paper);stroke-width:.7}
 .m-out{fill:var(--faint)} .m-in{fill:var(--other)} .m-low{fill:var(--low)} .m-high{fill:var(--high)}
-.leader{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 3}
-.lab-low,.lab-high{font:700 18px var(--display)} .lab-low{fill:var(--low)} .lab-high{fill:var(--high)}
+.lab-low,.lab-high{font:700 17px var(--body);paint-order:stroke;stroke:var(--paper);stroke-width:4px} .lab-low{fill:var(--low)} .lab-high{fill:var(--high)}
 
 /* twins */
 .two{display:grid;grid-template-columns:1.35fr 1fr;gap:44px;flex:1;min-height:0}
