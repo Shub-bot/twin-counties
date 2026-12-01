@@ -588,7 +588,7 @@ slides.append(brief(
     getting vaccinated later, which DHHS can act on."""))
 
 slides.append(brief(
-    "All 10 matched pairs",
+    "The pattern holds statewide",
     ("", [f"In {n_clear} of {len(tested)} matched county pairs, the lower-income county lost clearly more people",
              "None went the other way"]),
     "Score each county's risk using income and age together.",
