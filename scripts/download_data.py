@@ -9,6 +9,11 @@ Writes:
   <out>/fred/nc_selected_counties_poverty_pct.csv
   <out>/fred/raw/<series>.csv            (untouched FRED downloads)
 
+With --all-nc (writes to ./data):
+  data/nyt/nc_all_counties_covid.csv                    (all 100 NC counties, daily)
+  data/saipe/nc_all_counties_income_poverty_2020.csv    (all 100 NC counties)
+  data/saipe/raw/est20-nc.txt                           (untouched Census download)
+
 Note: FRED rejects requests with custom user-agents / date params from some
 networks, so plain requests are used.
 """
@@ -100,6 +105,39 @@ def fred():
         write_csv(OUT / "fred" / fname, ["year", "county", "fips", col], rows)
 
 
+def nyt_all_nc():
+    """Daily NYT cases/deaths for all 100 NC counties (used to find matched county pairs)."""
+    rows = []
+    for year in NYT_YEARS:
+        for r in csv.DictReader(io.StringIO(fetch(NYT_URL.format(year=year)))):
+            if r["state"] == "North Carolina" and r["fips"]:
+                rows.append([r["date"], r["county"], r["fips"], r["cases"], r["deaths"]])
+    write_csv(OUT / "nyt" / "nc_all_counties_covid.csv", ["date", "county", "fips", "cases", "deaths"], rows)
+
+
+def saipe_all_nc():
+    """2020 median household income and poverty rate for all NC counties (Census SAIPE; FRED republishes these)."""
+    text = fetch(SAIPE_URL)
+    raw = OUT / "saipe" / "raw" / "est20-nc.txt"
+    raw.parent.mkdir(parents=True, exist_ok=True)
+    raw.write_text(text)
+    rows = []
+    for line in text.splitlines():
+        tok = line.split()
+        if len(tok) > 20 and tok[1] != "0":  # county rows only; column 6 = poverty %, column 21 = median income
+            rows.append([2020, " ".join(tok[23:tok.index("County")]) if "County" in tok else "",
+                         37000 + int(tok[1]), tok[5], tok[20]])
+    write_csv(OUT / "saipe" / "nc_all_counties_income_poverty_2020.csv",
+              ["year", "county", "fips", "poverty_pct_all_ages", "median_household_income"], rows)
+
+
+SAIPE_URL = "https://www2.census.gov/programs-surveys/saipe/datasets/2020/2020-state-and-county/est20-nc.txt"
+
 if __name__ == "__main__":
-    nyt()
-    fred()
+    if "--all-nc" in sys.argv:  # only the all-county files: python3 scripts/download_data.py --all-nc
+        OUT = Path("data")
+        nyt_all_nc()
+        saipe_all_nc()
+    else:
+        nyt()
+        fred()
