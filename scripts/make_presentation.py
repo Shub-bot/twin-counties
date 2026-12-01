@@ -605,7 +605,7 @@ slides.append(brief(
 
 slides.append(brief(
     "Cases vs deaths",
-    ("", ["Lower-income counties had more cases, and far more deaths", f"The death gap was bigger than the case gap in {n_death_bigger} of {len(tested)} matched county pairs"]),
+    ("", ["Lower-income counties had more cases, and far more deaths", f"A separate test: in {n_death_bigger} of {len(tested)} matched county pairs, the gap in deaths was bigger than the gap in cases"]),
     "Plan by expected deaths, not by reported cases.",
     bars() + INCOME_KEY,
     f"""<b>~1:30.</b> Each bar is an average over our {len(tested)} matched pairs: orange is the poorer county in each
