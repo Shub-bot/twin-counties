@@ -246,7 +246,7 @@ def timeline(w=740, h=560):
     lo, hi = fips_of[LEAD[0]], fips_of[LEAD[1]]
     wk = d100k[[lo, hi]].resample("W-SUN").last()
     t0, t1 = wk.index[0], wk.index[-1]
-    ymax = 700
+    ymax = 550  # top just above Richmond's final ~500, axis still starts at zero
 
     def X(d):
         return l + (pd.Timestamp(d) - t0) / (t1 - t0) * (w - l - r)
@@ -622,7 +622,6 @@ slides.append(f"""
   <div class="panel">
     <p class="who">Our recommendation to NC DHHS</p>
     <h2>Use income to decide where help goes first</h2>
-    <div class="big"><b>{excess:,.0f}</b><span>about this many fewer {LEAD[0]} deaths if it had {LEAD[1]}'s death rate</span></div>
   </div>
   <div class="stage steps">
     <div class="step"><span class="n">1</span><div><h3>Rank every county by income and age before the next outbreak starts</h3></div>
