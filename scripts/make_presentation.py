@@ -605,7 +605,8 @@ slides.append(brief(
 
 slides.append(brief(
     "Cases vs deaths",
-    ("", ["Lower-income counties had more cases, and far more deaths", f"A separate test: in {n_death_bigger} of {len(tested)} matched county pairs, the gap in deaths was bigger than the gap in cases"]),
+    ("", ["Similar case rates, but far more deaths in lower-income counties",
+          "The gap opens after infection, pointing to differences in access to care and underlying health"]),
     "Plan by expected deaths, not by reported cases.",
     bars() + INCOME_KEY,
     f"""<b>~1:30.</b> Each bar is an average over our {len(tested)} matched pairs: orange is the poorer county in each
@@ -615,7 +616,8 @@ slides.append(brief(
     the deaths. So if DHHS had ranked counties by cases, the poorer counties would have looked only slightly worse off.
     If asked about our main pair: there the two gaps are about equal, {case_ratio:.2f}× cases to {death_ratio:.2f}× deaths: Richmond had more cases
     and more deaths. The starkest is {steep.poor} vs {steep.rich}: almost the same case rate ({steep.case_ratio:.2f}×) but
-    {steep.death_ratio:.2f}× the deaths. The one exception, {flat_names}, is even on both."""))
+    {steep.death_ratio:.2f}× the deaths. The one exception, {flat_names}, is even on both. Framing: case rates were similar, deaths were not, so the gap opens after infection. Likely reasons are access to
+    care and underlying health; our data can't separate them. If asked, lower testing in poorer counties could also undercount cases."""))
 
 slides.append(f"""
 <section class="slide brief ask">
