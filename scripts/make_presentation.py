@@ -605,7 +605,8 @@ slides.append(brief(
 
 slides.append(brief(
     "Cases vs deaths",
-    ("", ["Similar case rates, but far more deaths in lower-income counties",
+    ("", [f"Bars average all {len(tested)} matched county pairs",
+          "Similar case rates, but far more deaths in lower-income counties",
           "The gap opens after infection, pointing to differences in access to care and underlying health"]),
     "Plan by expected deaths, not by reported cases.",
     bars() + INCOME_KEY,
@@ -740,6 +741,7 @@ rect.b-even.seg + .seg-lab{fill:var(--ink)}
 .gval{font:700 12px var(--mono)} text.gval.b-low{fill:var(--low)} text.gval.b-high{fill:var(--high)}
 .tnote-b{font:500 16px var(--body);fill:var(--ink)}
 .tnote{fill:#fff;stroke:var(--ink);stroke-width:1.5} .tnote-t{font:700 17px var(--display);fill:var(--ink)} .tnote-s{font:600 15px var(--body);fill:var(--low)}
+.bcap{font:500 17px var(--body);color:var(--ink);text-align:center;margin-top:-4px}
 .bmult{font:800 30px var(--display);fill:#fff}
 .tlab{font:600 17px var(--body);fill:var(--ink)}
 .other-zone{fill:#e9eef2} .zone-lab{font:600 13px var(--body);fill:var(--muted)} .zone-none{font:800 20px var(--display);fill:var(--high)}
