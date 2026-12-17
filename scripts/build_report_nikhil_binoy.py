@@ -66,7 +66,7 @@ story = []
 story += [
     Paragraph("Data Visualization Assignment", H1),
     Paragraph("<b>Name:</b> Nikhil Binoy", BODY),
-    Paragraph("<b>Group:</b> Team Biomedical: Harrison Cohen, Nikhil Binoy, Grace Dickey, Sean Helaili", BODY),
+    Paragraph("<b>Group:</b> Team Biomedical: Harrison Cohen, Nikhil Binoy, Graham Dickey, Sean Helaili", BODY),
     Paragraph("Data story", H2),
     Paragraph(
         "Across 15 North Carolina counties, lower-income counties had more COVID-19 cases per person, "

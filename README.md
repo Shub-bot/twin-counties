@@ -4,7 +4,7 @@ DATA 150 final project by Team Biomedical.
 
 When the next pandemic hits, health officials have to decide which counties get testing, vaccines and outreach first. We asked what they should base that on. We compared **matched pairs of North Carolina counties** that are alike in size, age, race mix and rurality but differ in income, and looked at how COVID-19 played out in each.
 
-The result is a briefing aimed at the NC DHHS Office of Health Equity. Open [`presentation/index.html`](presentation/index.html) in a browser to see it (arrow keys to move, `N` for speaker notes, `F` for fullscreen).
+The result is a briefing aimed at the NC DHHS Office of Health Equity. Open [`presentation/index.html`](presentation/index.html) in a browser to see it (arrow keys to move, `N` for speaker notes, `F` for fullscreen), or read the slides as a PDF: [`presentation/Twin_Counties.pdf`](presentation/Twin_Counties.pdf).
 
 ## What we found
 
@@ -34,7 +34,7 @@ The thresholds are constants at the top of [`scripts/make_presentation.py`](scri
 
 ```
 .
-├── presentation/               Final deck (self-contained HTML) and logos
+├── presentation/               Final deck (self-contained HTML, plus a PDF copy) and logos
 ├── scripts/
 │   ├── download_data.py            Downloads and cleans the NYT, FRED and Census SAIPE data
 │   ├── make_presentation.py        Matched-pair analysis; builds presentation/index.html
