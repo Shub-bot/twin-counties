@@ -1,7 +1,7 @@
-"""Builds Nikhil's assignment PDF: assignment/visualization_assignment_Nikhil_Binoy.pdf
+"""Builds Nikhil Binoy's visualization assignment PDF: reports/visualization_assignment_Nikhil_Binoy.pdf
 
-Run scripts/nikhil_visualizations.py first so the figures exist, then:
-    python3 scripts/nikhil_make_pdf.py      (run from the repo root)
+Run scripts/figures_income_vs_cases.py first so the figures exist, then:
+    python3 scripts/build_report_nikhil_binoy.py      (run from the repo root)
 Needs: pip install reportlab
 """
 from pathlib import Path
@@ -14,7 +14,7 @@ from reportlab.lib.units import inch
 from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, Spacer
 
 FIG = Path("figures")
-OUT = Path("assignment/visualization_assignment_Nikhil_Binoy.pdf")
+OUT = Path("reports/visualization_assignment_Nikhil_Binoy.pdf")
 PAGE_W = letter[0] - 1.8 * inch  # usable width with 0.9in margins
 
 

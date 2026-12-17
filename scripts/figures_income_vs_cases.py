@@ -1,4 +1,4 @@
-"""Nikhil's visualizations for the project (Person 2).
+"""Figures on income and COVID-19 cases and fatality across the 15 selected NC counties.
 
   1. figures/income_vs_cases_scatter.png - median household income vs. cumulative COVID
      cases per 100k, per county. Dot color = case fatality rate (deaths / cases),
@@ -6,7 +6,7 @@
   2. figures/weekly_cases_heatmap.png    - county x week heatmap of new COVID cases per 100k,
      for 5 counties spread across the income range (lowest to highest).
 
-Usage:  python3 scripts/nikhil_visualizations.py     (run from the repo root)
+Usage:  python3 scripts/figures_income_vs_cases.py     (run from the repo root)
 
 Data: NYT COVID counts, FRED median household income, Census population estimates.
 """

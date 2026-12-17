@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\emergencystretch=3em
+\pagestyle{empty}
+\titleformat{\section}{\Large\bfseries}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries}{}{0em}{}
+\setlength{\parskip}{0.6em}
+
+\begin{document}
+
+% ---------------- Page 1 ----------------
+\section*{Data Visualization Assignment}
+
+Name: Sean Helaili
+
+Group: Team Biomedical --- Harrison Cohen, Nikhil Binoy, Graham Dickey, Sean Helaili
+
+\subsection*{Data story}
+Across 15 North Carolina counties, the wealthiest counties lost far fewer residents to COVID-19 per capita than the poorer ones, and the gap grew steadily from 2020 through early 2023. These two visualizations show where in the state the deaths concentrated (map) and when the gap between income groups opened up (line chart).
+
+\newpage
+
+% ---------------- Page 2 ----------------
+\section*{Data Sets Used}
+
+NYT COVID-19 data: daily cumulative cases and deaths for 15 NC counties (excerpt of the file below).
+
+\includegraphics[width=0.9\linewidth]{../figures/data_screenshots/nyt_covid.png}
+
+FRED median household income: annual estimates for the same 15 counties (excerpt of the file below).
+
+\includegraphics[width=0.9\linewidth]{../figures/data_screenshots/fred_income.png}
+
+\subsection*{Citations}
+\small
+The New York Times. (2021). Coronavirus (Covid-19) Data in the United States [Data set]. GitHub. \url{https://github.com/nytimes/covid-19-data} (accessed October 13, 2026).
+
+U.S. Census Bureau. Estimated Median Household Income for North Carolina counties [series MHINC37\#\#\#A052NCEN]. Retrieved from FRED, Federal Reserve Bank of St.\ Louis. \url{https://fred.stlouisfed.org/} (accessed October 13, 2026).
+
+U.S. Census Bureau. (2024). County Population by Characteristics: 2020--2023 [file cc-est2023-alldata-37]. Used for county population estimates (deaths per 100k). \url{https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/counties/asrh/} (accessed October 26, 2026).
+
+County boundaries for the map: Plotly datasets repository, \texttt{geojson-counties-fips.json}. \url{https://github.com/plotly/datasets} (accessed October 26, 2026).
+\normalsize
+
+\newpage
+
+% ---------------- Page 3 ----------------
+\section*{Visualization \#1: Income vs.\ COVID Deaths Across NC, 2020--2022}
+
+\includegraphics[width=\linewidth]{../figures/death_vs_income_map.png}
+
+How I created it: I used Python (pandas for cleaning and joining the data, matplotlib for drawing). County outlines come from a GeoJSON file and are drawn as filled polygons. Each county's cumulative deaths on December 31 of each year (NYT) were divided by its Census population estimate and multiplied by 100,000. Median household income (FRED) was joined on the county FIPS code. 
+
+How to read it: Each column is a year (2020, 2021, 2022). The top row is median household income, where darker blue means higher income. The bottom row is cumulative COVID deaths per 100,000 residents, where darker red means more deaths. Gray counties are not in our 15-county sample. Compare the same county across the two rows: the darkest-blue counties (Wake, Orange, Durham) stay pale red, while low-income counties such as Robeson, Bladen and Halifax turn dark red by 2022. The map also shows that the pattern builds over time, since the red deepens each year.
+
+\newpage
+
+% ---------------- Page 4 ----------------
+\section*{Visualization \#2: Cumulative COVID Deaths Over Time, by Income Group}
+
+\includegraphics[width=\linewidth]{../figures/deaths_over_time_by_income.png}
+
+How I created it: Python with pandas and matplotlib, using the same NYT, FRED and Census data as Visualization~1. I ranked the 15 counties by 2020 median household income and split them into the bottom 5, middle 5 and top 5. Daily cumulative deaths were converted to deaths per 100,000 residents, and each county is drawn as one line colored by its income group (orange = bottom, gray = middle, blue = top). Each line is labeled with its county at the right-hand end.
+
+How to read it: The x-axis is time (March 2020 to March 2023) and the y-axis is cumulative deaths per 100,000 residents, so every line only goes up and a steeper line means deaths were rising faster. The blue (top-income) counties stay clustered at the bottom, ending at about 150 deaths per 100k on average. The orange (bottom-income) counties climb much higher, averaging about 440. The gray middle group falls in between (about 370) but overlaps the orange group, so the pattern is clearest at the extremes. With only 15 counties this shows an association, not proof that income causes the difference.
+
+\end{document}

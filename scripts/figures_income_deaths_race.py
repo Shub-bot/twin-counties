@@ -1,11 +1,11 @@
-"""Sean's visualizations for the project (Person 4).
+"""Figures on income, race and COVID-19 across the 15 selected NC counties.
 
   1. figures/death_vs_income_map.png      - NC map: median household income vs COVID deaths per 100k, 2020-2022
   2. figures/cases_vs_race_scatter.png    - COVID cases per 100k vs % Black population, per county
   3. figures/race_vs_income_scatter.png   - % Black population vs median household income, per county
   4. figures/deaths_over_time_by_income.png - cumulative COVID deaths per 100k over time, lines colored by income group
 
-Usage:  python3 scripts/sean_visualizations.py     (run from the repo root)
+Usage:  python3 scripts/figures_income_deaths_race.py     (run from the repo root)
 
 Needs data/census/cc-est2023-alldata-37.csv and data/geo/nc_counties.geojson.
 Only the 15 selected counties have COVID/income data; the other 85 are drawn gray.
